@@ -591,11 +591,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
     <span class="eyebrow" style="color:var(--gold)">New Year founding rate · January install slots</span>
     <h2 style="margin-top:18px">One job.<br><em>That is where it starts.</em></h2>
     <p>Tell Roland the one back-office job eating your week. If it fits scope, you get exact deliverables and price in writing before any payment link is sent. If it does not fit, you hear that plainly too.</p>
-    <form class="apply-form" id="apply" action="https://formsubmit.co/r.craeye@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="AI Back Office Install application">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://rolandcraeye.com/ai-back-office-install.html#apply">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="apply-form" id="apply" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="333b513b-9d00-4924-a587-ceeb80eb4985">
+      <input type="hidden" name="subject" value="AI Back Office Install application">
+      <input type="hidden" name="from_name" value="rolandcraeye.com application form">
+      <input type="hidden" name="redirect" value="https://rolandcraeye.com/ai-back-office-install.html#apply">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <p class="applying" aria-live="polite">Applying for: <b id="applying-plan">Full install, founding rate. USD 995</b></p>
       <label>Your name
         <input type="text" name="name" required autocomplete="name" placeholder="Full name">
