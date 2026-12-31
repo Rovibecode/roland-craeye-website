@@ -247,6 +247,16 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   .final-card .btn{width:100%}
   .amount{font-size:46px}
 }
+
+/* apply form */
+.apply-form{max-width:560px;margin:0 auto;text-align:left;display:grid;gap:14px}
+.apply-form label{font-size:14px;font-weight:800;letter-spacing:.04em;color:#efece1;display:grid;gap:7px}
+.apply-form input,.apply-form textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(239,236,225,.28);background:rgba(255,253,248,.97);color:var(--ink);font:inherit;font-size:16px}
+.apply-form textarea{min-height:110px;resize:vertical}
+.apply-form input:focus,.apply-form textarea:focus{outline:3px solid rgba(199,91,43,.55);border-color:var(--orange)}
+.apply-form .btn{border:0;cursor:pointer;font:inherit;width:100%}
+.apply-alt{margin-top:16px;font-size:15px;color:#c3cfc4}
+.apply-alt a{color:#f0c9ae;font-weight:800}
 </style>
 </head>
 <body>
@@ -260,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn nav-cta" href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Message Roland on LinkedIn</a>
+    <a class="btn nav-cta" href="#apply">Apply for a slot</a>
   </div>
 </nav>
 
@@ -275,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <p>USD 500 to start, USD 495 before handover. Standard install USD 1,500 after January 7. Three January install slots at the founding rate. Each install takes a full week of build, testing, and handover, so slots are limited by capacity, not by a sales trick.</p>
       </div>
       <div class="hero-ctas">
-        <a class="btn" href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Tell me the job eating your week <span class="arr">→</span></a>
+        <a class="btn" href="#apply">Tell me the job eating your week <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="#pricing">See pricing</a>
       </div>
       <p class="cta-note">Reply with the one back-office job eating your week. If it fits scope, we agree exact deliverables and price in writing before any payment link is sent.</p>
@@ -463,7 +473,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
           <li>Install-week support plus 7 days of defect fixes</li>
           <li>Refund if not delivered as scoped</li>
         </ul>
-        <a class="btn" href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Tell me the job eating your week</a>
+        <a class="btn" href="#apply">Tell me the job eating your week</a>
       </article>
       <article class="plan reveal">
         <div class="plan-tag">Standard</div>
@@ -504,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <div class="fit-card yes reveal">
         <h3>This is for you if</h3>
         <ul>
-          <li>You personally carry the follow-up load</li>
+          <li>You would rather talk to your agent and let it carry the follow-up load, while you just approve what it drafts</li>
           <li>You can give about 30 minutes a day during the install week</li>
           <li>You want approval gates, not autopilot</li>
           <li>You would rather decide than chase</li>
@@ -564,7 +574,26 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
     <span class="eyebrow" style="color:var(--gold)">New Year founding rate · January install slots</span>
     <h2 style="margin-top:18px">One job.<br><em>That is where it starts.</em></h2>
     <p>Tell Roland the one back-office job eating your week. If it fits scope, you get exact deliverables and price in writing before any payment link is sent. If it does not fit, you hear that plainly too.</p>
-    <a class="btn" href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Message Roland on LinkedIn <span class="arr">→</span></a>
+    <form class="apply-form" id="apply" action="https://formsubmit.co/r.craeye@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="AI Back Office Install application">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://rolandcraeye.com/ai-back-office-install.html#apply">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Your name
+        <input type="text" name="name" required autocomplete="name" placeholder="Full name">
+      </label>
+      <label>Your email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
+      </label>
+      <label>Your business
+        <input type="text" name="business" required placeholder="What you run, and roughly how big">
+      </label>
+      <label>The one back-office job eating your week
+        <textarea name="job" required placeholder="Inbox, leads, follow-ups, scheduling, tracking. Tell me the one that lands on you personally."></textarea>
+      </label>
+      <button class="btn" type="submit">Apply for a January slot <span class="arr">→</span></button>
+    </form>
+    <p class="apply-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Message Roland there instead</a>.</p>
     <p class="final-note">Three January install slots at the New Year founding rate of USD 995 through January 7. After that, the full install is USD 1,500.<br>No passwords. No account access. You keep control.</p>
   </div>
 </div>
