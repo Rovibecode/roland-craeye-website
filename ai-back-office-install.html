@@ -257,6 +257,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 .apply-form .btn{border:0;cursor:pointer;font:inherit;width:100%}
 .apply-alt{margin-top:16px;font-size:15px;color:#c3cfc4}
 .apply-alt a{color:#f0c9ae;font-weight:800}
+
+/* back link + applying-for note */
+.back-link{display:flex;width:fit-content;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--muted);text-decoration:none;padding:10px 0;margin-bottom:12px}
+.back-link:hover{color:var(--ink)}
+.applying{margin:0 0 6px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:15px;color:#e6e2d4;text-align:center}
+.applying b{color:#fff}
 </style>
 </head>
 <body>
@@ -265,6 +271,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   <div class="wrap nav-in">
     <a class="brand" href="#top">Roland Craeye<span>.</span></a>
     <div class="nav-links">
+      <a href="/">← Home</a>
       <a href="#how">How it works</a>
       <a href="#why">Why not a cheap bot</a>
       <a href="#pricing">Pricing</a>
@@ -277,6 +284,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
+      <a class="back-link" href="/">← Back to rolandcraeye.com</a>
       <span class="eyebrow">New Year founding rate · January install slots</span>
       <h1>An AI manager carries your back office. <em>You make the decisions only you can make.</em></h1>
       <p class="lede">For owner-operators carrying inbox, leads, follow-ups, content, partner threads, and weekly numbers in their head. Within 7 days, with a target of 3 to 4 days when you respond on time, we install an AI back office in your own account that triages, drafts, tracks, and reports. Nothing is sent, published, or spent without your exact approval.</p>
@@ -579,13 +587,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://rolandcraeye.com/ai-back-office-install.html#apply">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <p class="applying" aria-live="polite">Applying for: <b id="applying-plan">Full back office, New Year founding rate USD 995</b></p>
       <label>Your name
         <input type="text" name="name" required autocomplete="name" placeholder="Full name">
       </label>
       <label>Your email
         <input type="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
       </label>
-      <label>Which install are you applying for?
+      <label>Which install slot are you applying for?
         <select name="plan" id="plan-select" required>
           <option value="Full back office, New Year founding rate USD 995" selected>Full back office, New Year founding rate USD 995</option>
           <option value="Single workflow, USD 750">Single workflow, USD 750</option>
@@ -602,6 +611,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <button class="btn" type="submit">Apply for a January slot <span class="arr">→</span></button>
     </form>
     <p class="apply-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Message Roland there instead</a>.</p>
+    <p class="apply-alt">Not ready to apply? <a href="/">Back to the homepage</a>.</p>
     <p class="final-note">Three January install slots at the New Year founding rate of USD 995 through January 7. After that, the full install is USD 1,500.<br>No passwords. No account access. You keep control.</p>
   </div>
 </div>
@@ -610,23 +620,37 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   <div class="wrap foot">
     <div><span class="fname">Roland Craeye</span><br>Founder and Operator</div>
     <div>AI Back Office Install for Owner-Operators</div>
+    <a href="/">← Back to home</a>
     <a href="https://www.linkedin.com/in/rolandcraeye/" target="_blank" rel="noopener">Message Roland on LinkedIn</a>
   </div>
 </footer>
 
 <script>
 (function(){
+  /* preselect the slot from the link, and keep the "Applying for" line in sync */
+  var sel=document.getElementById('plan-select');
+  var note=document.getElementById('applying-plan');
+  var plans={
+    founding:'Full back office, New Year founding rate USD 995',
+    single:'Single workflow, USD 750',
+    standard:'Full back office, standard USD 1,500'
+  };
+  function showPlan(){ if(sel&&note){ note.textContent=sel.value; } }
+  var want=new URLSearchParams(window.location.search).get('plan');
+  if(sel&&want&&plans[want]){ sel.value=plans[want]; }
+  showPlan();
+  if(sel){ sel.addEventListener('change',showPlan); }
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    a.addEventListener('click',function(){ if(sel){ sel.value=a.getAttribute('data-plan'); showPlan(); } });
+  });
+
+  /* reveal on scroll */
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
   },{threshold:.12});
   els.forEach(function(e){io.observe(e)});
-  var sel=document.getElementById('plan-select');
-  document.querySelectorAll('[data-plan]').forEach(function(a){
-    a.addEventListener('click',function(){ if(sel){ sel.value=a.getAttribute('data-plan'); } });
-  });
-
 })();
 </script>
 </body>
